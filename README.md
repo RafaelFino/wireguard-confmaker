@@ -93,14 +93,41 @@ P3 --- P4
 - Public IP or domain name for the WireGuard server (hub) if using hub-and-spoke topology.
 - Public IP for each peer if using peer-to-peer topology.
 
-## Usage
-1. Ensure you have Python 3 installed on your system. You can check this by running:
-- **Linux**:
-```bash 
-python3 --version
+### To install Wireguard
+- **Linux (Debian/Ubuntu)**:
+```bash
+sudo apt update
+sudo apt install wireguard
 ```
 - **Windows**:
-```powershell
+Download and install from the [official WireGuard website](https://www.wireguard.com/install/).
+
+### To install python
+- **Linux (Debian/Ubuntu)**:
+```bash
+sudo apt update
+sudo apt install python3
+```
+- **Windows**:
+Download and install from the [official Python website](https://www.python.org/downloads/).
+
+### To install git
+- **Linux (Debian/Ubuntu)**:
+```bash
+sudo apt update
+sudo apt install git
+```
+- **Windows**:
+Download and install from the [official Git website](https://git-scm.com/download/windows). 
+
+## Usage
+1. Ensure you have Python 3 installed. You can check this by running:
+- Linux/Mac:
+```bash
+python3 --version
+```
+- Windows:
+```bash
 python --version
 ```
 
