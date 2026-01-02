@@ -11,25 +11,51 @@ A simple tool to create WireGuard configurations for hub-and-spoke (star) or pee
 ## Requirements
 - Python 3.x
 - WireGuard installed on your system.
+- Public IP or domain name for the WireGuard server (hub) if using hub-and-spoke topology.
+- Public IP for each peer if using peer-to-peer topology.
 
 ## Usage
-1. Clone the repository:
-   ```bash
-    git clone https://github.com/RafaelFino/wireguard-confmaker.git
-    cd wireguard-confmaker
-    ```
-2. Make the scripts executable:
-   ```bash
-   chmod +x src/hub.py src/p2p.py
-   ```
-3. To create a hub-and-spoke configuration, run the hub configuration script:
-   ```bash
-   ./src/hub.py
-   ```
-4. To create a peer-to-peer configuration, run the peer-to-peer configuration script:
-   ```bash
-   ./src/p2p.py
-   ```
+
+1. Ensure you have Python 3 installed on your system. You can check this by running:
+- **Linux**:
+```bash 
+python3 --version
+```
+- **Windows**:
+```powershell
+python --version
+```
+
+2. Make sure you have WireGuard installed. You can check this by running:
+```bash
+wg --version
+```
+
+3. Determine your public IP address.    
+```bash
+curl ifconfig.me
+```
+
+4. Clone the repository:
+```bash
+git clone https://github.com/RafaelFino/wireguard-confmaker.git
+cd wireguard-confmaker
+```
+
+5. Make the scripts executable:
+```bash
+chmod +x src/hub.py src/p2p.py
+```
+
+6. To create a hub-and-spoke configuration, run the hub configuration script:
+```bash
+./src/hub.py
+```
+
+7. To create a peer-to-peer configuration, run the peer-to-peer configuration script:
+```bash
+./src/p2p.py
+```
 
 ## Outputs
 The scripts will generate WireGuard configuration files in the current directory. Each file will be named according to the node it configures (e.g., `hub.conf`, `peer1.conf`, etc.).
