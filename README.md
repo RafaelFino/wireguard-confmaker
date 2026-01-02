@@ -2,59 +2,55 @@
 
 A simple tool to create WireGuard configurations for diferent topologies
 
-## Topology hub-and-spoke with game server on a peer that other peers connect to via the hub (Cloud hub Recommended).
+## Topology hub-and-spoke with hub on cloud (Recommended)
+Peers with private IPs connect to a central hub (server) with a public IP hosted on a cloud provider.
 ```mermaid
 graph TD
-HUB[HUB - Cloud<br/>Control Plane]
-
-P1[Peer 1<br/>Game Server]
-P2[Peer 2]
-P3[Peer 3]
+HUB[HUB - Cloud<br/>10.10.10.1]
 
 
-P1 -- Control --> HUB
-P2 -- Control --> HUB
-P3 -- Control --> HUB
-
-
-P2 == Game Traffic ==> P1
-P3 == Game Traffic ==> P1
-```
-### Characteristics
-- Lowest possible latency
-- HUB is not a bottleneck
-- Requires NAT traversal
-- Usually does not work under CGNAT
-- Requires a server with a public IP (cloud or VPS)
-
-## Topology hub-spoke (star)
-Peers with public IPs connect to a central hub (server) with a public IP.
-
-```mermaid
-graph TD
-HUB[HUB<br/>10.10.10.1]
-
-P1[Peer 1<br/>10.10.10.2<br/>]
+P1[<b>Game Server</b><br>Peer 1<br/>10.10.10.2<br/>]
 P2[Peer 2<br/>10.10.10.3]
 P3[Peer 3<br/>10.10.10.4]
+
 
 P1 -- WireGuard --> HUB
 P2 -- WireGuard --> HUB
 P3 -- WireGuard --> HUB
 
 
+P1 -. Game Traffic .-> HUB
+P2 -. Game Traffic .-> HUB
+P3 -. Game Traffic .-> HUB
+```
+### Characteristics
+- Medium latency
+- Requires a hub with a public IP (cloud or VPS)
+
+## Topology hub and spoke
+Peers with public IPs connect to a central hub (server) with a public IP.
+
+```mermaid
+graph TD
+HUB[HUB<br/>10.10.10.1<br>Server]
+
+P1[Peer 1<br/>10.10.10.2]
+P2[Peer 2<br/>10.10.10.3]
+
+P1 -- WireGuard --> HUB
+P2 -- WireGuard --> HUB
+
+
 P2 -. Game Traffic .-> HUB
 HUB -. Game Traffic .-> P1
-P3 -. Game Traffic .-> HUB
 ```
 ### Characteristics
 - Works with NAT and CGNAT
 - Simple and predictable configuration
-- Higher latency (cloud in the data path)
 - Ideal for labs, classes, and casual gaming
 - Requires a server with a public IP (cloud or VPS)
 
-## Topology peer-to-peer - Full Mesh Topology (Not Recommended)
+## Topology peer-to-peer - Full Mesh (Not Recommended)
 Full mesh of peers with public IPs connecting directly to each other.
 ```mermaid
 graph TD
@@ -78,19 +74,12 @@ P3 --- P4
 - Poor scalability
 - Rarely used in production environments
 
-| Item              | In Stock | Price |
-| :---------------- | :------: | ----: |
-| Python Hat        |   True   | 23.99 |
-| SQL Hat           |   True   | 23.99 |
-| Codecademy Tee    |  False   | 19.99 |
-| Codecademy Hoodie |  False   | 42.99 |
-
 ## Quick Comparison
 | Topology	| Always Works	| Latency | Scalability |Complexity |
-| :---------------- | :------: | ----: | :----: | :----: | 
+| :--------------------- | :------: | :----: | :----: | :----: | 
 | Hub-and-Spoke	| Yes	| Medium | Good | Low |
 | Hub + P2P	| Sometimes	| Low | Good | High | 
-| Full Mesh	| Yes	| Low | Poor |  Very High |
+| Full Mesh	| Maybe	| Low | Poor |  Very High |
 
 ## Features
 - Generate WireGuard configurations for hub-and-spoke or peer-to-peer networks.
